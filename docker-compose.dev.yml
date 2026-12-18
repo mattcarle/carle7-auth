@@ -1,0 +1,29 @@
+# Local development IdP: Keycloak on http://localhost:8180 with the dev realm and test users, plus
+# Mailpit (all outgoing mail is caught at http://localhost:8025). Nothing here is for production.
+#   docker compose -f docker-compose.dev.yml up -d
+# Dev admin console: http://localhost:8180/admin/  (admin / admin)
+# State lives in the container only: `down` (or recreating it) resets to the freshly imported realm.
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.3
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      KC_HOSTNAME: http://localhost:8180
+      KC_HTTP_ENABLED: "true"
+      KC_HEALTH_ENABLED: "true"
+      JAVA_OPTS_KC_HEAP: "-Xms128m -Xmx512m"
+    volumes:
+      - ./realm-dev.json:/opt/keycloak/data/import/realm.json:ro
+    ports:
+      - "8180:8080"
+    depends_on:
+      - mailpit
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "8025:8025"
+      - "1025:1025"
+

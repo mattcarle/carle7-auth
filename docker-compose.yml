@@ -1,0 +1,84 @@
+# Shared identity provider (Keycloak) for the carle7.com apps. Production stack.
+# Bring carle7-edge up first: it creates the `carle7-edge` network, and its Caddy routes
+# auth.<SITE_ADDRESS> to the `keycloak` alias below.
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: keycloak
+      POSTGRES_USER: keycloak
+      POSTGRES_PASSWORD: ${KC_DB_PASSWORD:?set KC_DB_PASSWORD in .env}
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U keycloak -d keycloak"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    mem_limit: 256m
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.3
+    restart: unless-stopped
+    command: ["start", "--import-realm"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://db:5432/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: ${KC_DB_PASSWORD:?set KC_DB_PASSWORD in .env}
+      # Public URL. TLS is terminated by carle7-edge; this container only sees plain HTTP.
+      KC_HOSTNAME: https://auth.carle7.com
+      # The admin console is NOT reachable from the internet (the edge blocks /admin and the master
+      # realm). It is reached through an SSH tunnel to the loopback-only port published below:
+      #   ssh -L 8081:127.0.0.1:8081 carle7   ->   http://localhost:8081/admin/
+      KC_HOSTNAME_ADMIN: http://localhost:8081
+      KC_HTTP_ENABLED: "true"
+      KC_PROXY_HEADERS: xforwarded
+      KC_HEALTH_ENABLED: "true"
+      # Capped heap: the host is shared with the energytracker apps (~1.5 GB each). Revisit if
+      # energytracker2 is retired. The container limit leaves room for non-heap memory.
+      JAVA_OPTS_KC_HEAP: "-Xms192m -Xmx512m"
+      # Created on first start only (master realm); change it in the admin console afterwards.
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KC_ADMIN_USER:-admin}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD:?set KC_ADMIN_PASSWORD in .env}
+      # Filled into realm-prod.json's ${...} placeholders at import (first start of the realm only).
+      SMTP_HOST: ${SMTP_HOST:-smtp.resend.com}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-resend}
+      SMTP_FROM: ${SMTP_FROM:-noreply@carle7.com}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:?set SMTP_PASSWORD (Resend API key) in .env}
+      BP_MONITOR_CLIENT_SECRET: ${BP_MONITOR_CLIENT_SECRET:?see .env.example}
+      ENERGYTRACKER_CLIENT_SECRET: ${ENERGYTRACKER_CLIENT_SECRET:?see .env.example}
+      ENERGYTRACKER2_CLIENT_SECRET: ${ENERGYTRACKER2_CLIENT_SECRET:?see .env.example}
+      WORDWANG_CLIENT_SECRET: ${WORDWANG_CLIENT_SECRET:?see .env.example}
+      PORTFOLIO_TRACKER_CLIENT_SECRET: ${PORTFOLIO_TRACKER_CLIENT_SECRET:?see .env.example}
+    volumes:
+      - ./realm-prod.json:/opt/keycloak/data/import/realm.json:ro
+    ports:
+      - "127.0.0.1:8081:8080"
+    expose:
+      - "8080"
+    healthcheck:
+      # Keycloak's management interface (port 9000); the image has no curl, so use bash's /dev/tcp.
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/9000 && printf 'GET /health/ready HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' >&3 && grep -q '\"status\": \"UP\"' <&3"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 90s
+    mem_limit: 1g
+    networks:
+      default: {}
+      carle7-edge:
+        aliases:
+          - keycloak
+
+networks:
+  carle7-edge:
+    external: true
+
+volumes:
+  pg-data:

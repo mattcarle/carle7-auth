@@ -1,0 +1,72 @@
+# carle7-auth
+
+The shared identity provider for the carle7.com apps: [Keycloak](https://www.keycloak.org/) (OpenID
+Connect) with its own Postgres database. It owns accounts (email, password, email verification,
+password reset; passkeys later). Each app keeps its own data keyed by the account's `sub` and decides
+for itself who may use it. See `carle7-edge/docs/shared-auth-plan.md` for the full plan.
+
+Realm `carle7`: email is the login, self-registration is on, and an account can't log in until its
+email is verified. Roles `energytracker-admin` and `wordwang-admin` gate the restricted apps;
+bp-monitor and portfolio-tracker are open to any account (they create their own profile on first
+login). One confidential OIDC client per app (`bp-monitor`, `energytracker`, `energytracker2`,
+`wordwang`, `portfolio-tracker`), PKCE on, and the user's roles are in the ID token's `roles` claim.
+
+## Layout
+
+| File | Purpose |
+|---|---|
+| `tools/generate_realms.py` | Single source for both realm files. Edit this, then `py tools/generate_realms.py`. |
+| `realm-prod.json` | Generated. Secrets are `${PLACEHOLDERS}` filled from `.env` at import. |
+| `realm-dev.json` | Generated. Fixed dev-only secrets, test users, Mailpit as SMTP. |
+| `docker-compose.yml` | Production: Keycloak (heap capped) + Postgres on the `carle7-edge` network. |
+| `docker-compose.dev.yml` | Local: Keycloak on `localhost:8180` + Mailpit on `localhost:8025`. |
+| `backup.sh` | Daily `pg_dump` to `~/docker-backup/carle7-auth` (14 days kept). |
+
+## Local development
+
+```bash
+docker compose -f docker-compose.dev.yml up -d     # first start takes ~30s
+```
+
+- Issuer for the apps' dev profiles: `http://localhost:8180/realms/carle7`
+- Dev admin console: <http://localhost:8180/admin/> (`admin` / `admin`)
+- Mail (verification, reset): <http://localhost:8025>
+- Test users (password `dev-password-1`): `admin@carle7.test` (both admin roles),
+  `alice@carle7.test` (no roles), `bob@carle7.test` (no roles; use for the first-login flow)
+- Dev client secrets are `dev-secret-<clientId>`.
+- State lives in the container: `docker compose -f docker-compose.dev.yml down` resets everything.
+- Passkeys (later) work on `localhost` but not on a bare LAN IP.
+
+## Production (server `carle7`)
+
+Needs carle7-edge up first (it owns the `carle7-edge` network and routes `auth.carle7.com`).
+
+1. `cp .env.example .env`, `chmod 600 .env`, then fill it in. Random values:
+   `openssl rand -base64 33 | tr -d '/+=' ` (one per secret). `SMTP_PASSWORD` is the Resend API key.
+2. `./docker-up-latest.sh`
+3. Daily backup, e.g. in `crontab -e`:
+   `17 3 * * * ~/carle7-auth/backup.sh >> ~/docker-backup/carle7-auth/backup.log 2>&1`
+
+**Admin console:** deliberately not exposed to the internet (the edge returns 404 for `/admin` and the
+master realm). Use an SSH tunnel:
+
+```bash
+ssh -L 8081:127.0.0.1:8081 carle7      # then browse to http://localhost:8081/admin/
+```
+
+**Realm changes:** `--import-realm` only imports a realm that doesn't exist yet, so editing
+`realm-prod.json` later does *not* change the running realm. Make later changes in the admin console
+(and mirror them in `tools/generate_realms.py` so dev stays representative), or delete the realm in the
+console and restart to re-import.
+
+**Memory:** the JVM heap is capped at 512 MB (`JAVA_OPTS_KC_HEAP`) inside a 1 GB container limit,
+because the host is shared. Raise both if energytracker2 is retired.
+
+**Restore:** `gunzip -c <dump>.sql.gz | docker compose exec -T db psql -U keycloak keycloak`
+
+## Known limitation: verify-first registration
+
+Keycloak creates the account at registration and then requires verification before first login. It has
+no built-in "verify the email before the account exists" flow, so registering with an address that
+already has an account is reported as "already exists". Making it non-revealing needs a custom
+registration authenticator (a Keycloak extension).

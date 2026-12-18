@@ -1,0 +1,297 @@
+{
+  "realm": "carle7",
+  "displayName": "carle7.com",
+  "enabled": true,
+  "registrationAllowed": true,
+  "registrationEmailAsUsername": true,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "verifyEmail": true,
+  "resetPasswordAllowed": true,
+  "rememberMe": true,
+  "editUsernameAllowed": false,
+  "sslRequired": "none",
+  "passwordPolicy": "length(10) and notUsername and notEmail",
+  "bruteForceProtected": true,
+  "failureFactor": 5,
+  "waitIncrementSeconds": 60,
+  "maxFailureWaitSeconds": 900,
+  "eventsEnabled": true,
+  "eventsExpiration": 2592000,
+  "eventsListeners": [
+    "jboss-logging"
+  ],
+  "roles": {
+    "realm": [
+      {
+        "name": "energytracker-admin",
+        "description": "Full access to Energy Tracker (both instances)"
+      },
+      {
+        "name": "wordwang-admin",
+        "description": "WordWang admin pages"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "bp-monitor",
+      "name": "BP Monitor",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "dev-secret-bp-monitor",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "http://localhost:5174/bp-monitor/*",
+        "https://localhost:5174/bp-monitor/*",
+        "http://localhost:8082/bp-monitor/*",
+        "https://localhost:8082/bp-monitor/*",
+        "http://localhost:8082/*",
+        "https://localhost:8082/*"
+      ],
+      "webOrigins": [],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:5174/bp-monitor/*##https://localhost:5174/bp-monitor/*##http://localhost:8082/bp-monitor/*##https://localhost:8082/bp-monitor/*##http://localhost:8082/*##https://localhost:8082/*"
+      },
+      "protocolMappers": [
+        {
+          "name": "realm roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "roles",
+            "multivalued": "true",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "energytracker",
+      "name": "Energy Tracker",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "dev-secret-energytracker",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "http://localhost:5173/energytracker/*",
+        "https://localhost:5173/energytracker/*",
+        "http://localhost:8443/energytracker/*",
+        "https://localhost:8443/energytracker/*",
+        "http://localhost:8443/*",
+        "https://localhost:8443/*"
+      ],
+      "webOrigins": [],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:5173/energytracker/*##https://localhost:5173/energytracker/*##http://localhost:8443/energytracker/*##https://localhost:8443/energytracker/*##http://localhost:8443/*##https://localhost:8443/*"
+      },
+      "protocolMappers": [
+        {
+          "name": "realm roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "roles",
+            "multivalued": "true",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "energytracker2",
+      "name": "Energy Tracker 2",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "dev-secret-energytracker2",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "http://localhost:5173/energytracker2/*",
+        "https://localhost:5173/energytracker2/*",
+        "http://localhost:8443/energytracker2/*",
+        "https://localhost:8443/energytracker2/*",
+        "http://localhost:8443/*",
+        "https://localhost:8443/*"
+      ],
+      "webOrigins": [],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:5173/energytracker2/*##https://localhost:5173/energytracker2/*##http://localhost:8443/energytracker2/*##https://localhost:8443/energytracker2/*##http://localhost:8443/*##https://localhost:8443/*"
+      },
+      "protocolMappers": [
+        {
+          "name": "realm roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "roles",
+            "multivalued": "true",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "wordwang",
+      "name": "WordWang",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "dev-secret-wordwang",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "http://localhost:5174/wordwang/*",
+        "https://localhost:5174/wordwang/*",
+        "http://localhost:8081/wordwang/*",
+        "https://localhost:8081/wordwang/*",
+        "http://localhost:8081/*",
+        "https://localhost:8081/*"
+      ],
+      "webOrigins": [],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:5174/wordwang/*##https://localhost:5174/wordwang/*##http://localhost:8081/wordwang/*##https://localhost:8081/wordwang/*##http://localhost:8081/*##https://localhost:8081/*"
+      },
+      "protocolMappers": [
+        {
+          "name": "realm roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "roles",
+            "multivalued": "true",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "portfolio-tracker",
+      "name": "Portfolio Tracker",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "dev-secret-portfolio-tracker",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "http://localhost:5173/portfolio-tracker/*",
+        "https://localhost:5173/portfolio-tracker/*",
+        "http://localhost:8080/portfolio-tracker/*",
+        "https://localhost:8080/portfolio-tracker/*",
+        "http://localhost:8080/*",
+        "https://localhost:8080/*"
+      ],
+      "webOrigins": [],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:5173/portfolio-tracker/*##https://localhost:5173/portfolio-tracker/*##http://localhost:8080/portfolio-tracker/*##https://localhost:8080/portfolio-tracker/*##http://localhost:8080/*##https://localhost:8080/*"
+      },
+      "protocolMappers": [
+        {
+          "name": "realm roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "roles",
+            "multivalued": "true",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "smtpServer": {
+    "host": "mailpit",
+    "port": "1025",
+    "from": "noreply@carle7.test",
+    "fromDisplayName": "carle7 (dev)"
+  },
+  "users": [
+    {
+      "username": "admin@carle7.test",
+      "email": "admin@carle7.test",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Dev",
+      "lastName": "Admin",
+      "realmRoles": [
+        "energytracker-admin",
+        "wordwang-admin"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "dev-password-1",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "alice@carle7.test",
+      "email": "alice@carle7.test",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Alice",
+      "lastName": "Nobody",
+      "realmRoles": [],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "dev-password-1",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "bob@carle7.test",
+      "email": "bob@carle7.test",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Bob",
+      "lastName": "Newcomer",
+      "realmRoles": [],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "dev-password-1",
+          "temporary": false
+        }
+      ]
+    }
+  ]
+}

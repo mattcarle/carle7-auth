@@ -1,0 +1,133 @@
+"""Generates realm-prod.json and realm-dev.json (one source, so dev and prod can't drift apart).
+
+Run with:  py tools/generate_realms.py     (or python3 on Linux/macOS)
+
+Prod secrets are ${PLACEHOLDERS} that Keycloak fills from environment variables at import time
+(see docker-compose.yml / .env.example). Dev uses fixed, public, dev-only values.
+"""
+import json
+import pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+PUBLIC = "https://carle7.com"
+
+# clientId -> (display name, path prefix, dev origins the app is reached on while developing)
+APPS = {
+    "bp-monitor": ("BP Monitor", "/bp-monitor", ["5174", "8082"]),
+    "energytracker": ("Energy Tracker", "/energytracker", ["5173", "8443"]),
+    "energytracker2": ("Energy Tracker 2", "/energytracker2", ["5173", "8443"]),
+    "wordwang": ("WordWang", "/wordwang", ["5174", "8081"]),
+    "portfolio-tracker": ("Portfolio Tracker", "/portfolio-tracker", ["5173", "8080"]),
+}
+# Roles only gate the restricted apps; bp-monitor and portfolio-tracker are open to any account.
+ROLES = {
+    "energytracker-admin": "Full access to Energy Tracker (both instances)",
+    "wordwang-admin": "WordWang admin pages",
+}
+
+
+def secret_name(client_id: str) -> str:
+    return client_id.upper().replace("-", "_") + "_CLIENT_SECRET"
+
+
+def client(client_id, dev):
+    name, path, ports = APPS[client_id]
+    if dev:
+        origins = [f"{scheme}://localhost:{p}" for p in ports for scheme in ("http", "https")]
+        secret = f"dev-secret-{client_id}"
+    else:
+        origins = [PUBLIC]
+        secret = "${" + secret_name(client_id) + "}"
+    # Redirect URIs are refined per app when each is migrated (phase 3+).
+    redirects = [f"{o}{path}/*" for o in origins]
+    if dev:
+        redirects += [f"{o}/*" for o in origins if not o.endswith((":5173", ":5174"))]
+    return {
+        "clientId": client_id,
+        "name": name,
+        "enabled": True,
+        "protocol": "openid-connect",
+        "publicClient": False,
+        "secret": secret,
+        "standardFlowEnabled": True,
+        "implicitFlowEnabled": False,
+        "directAccessGrantsEnabled": False,
+        "serviceAccountsEnabled": False,
+        "redirectUris": redirects,
+        "webOrigins": [],
+        "attributes": {
+            "pkce.code.challenge.method": "S256",
+            "post.logout.redirect.uris": "##".join(redirects),
+        },
+        "protocolMappers": [{
+            "name": "realm roles",
+            "protocol": "openid-connect",
+            "protocolMapper": "oidc-usermodel-realm-role-mapper",
+            "config": {
+                "claim.name": "roles",
+                "multivalued": "true",
+                "jsonType.label": "String",
+                "id.token.claim": "true",
+                "access.token.claim": "true",
+                "userinfo.token.claim": "true",
+            },
+        }],
+    }
+
+
+def realm(dev):
+    r = {
+        "realm": "carle7",
+        "displayName": "carle7.com",
+        "enabled": True,
+        # Accounts: email is the login, self-registration on, email must be verified before first login.
+        "registrationAllowed": True,
+        "registrationEmailAsUsername": True,
+        "loginWithEmailAllowed": True,
+        "duplicateEmailsAllowed": False,
+        "verifyEmail": True,
+        "resetPasswordAllowed": True,
+        "rememberMe": True,
+        "editUsernameAllowed": False,
+        "sslRequired": "none" if dev else "external",
+        "passwordPolicy": "length(10) and notUsername and notEmail",
+        "bruteForceProtected": True,
+        "failureFactor": 5,
+        "waitIncrementSeconds": 60,
+        "maxFailureWaitSeconds": 900,
+        "eventsEnabled": True,
+        "eventsExpiration": 2592000,
+        "eventsListeners": ["jboss-logging"],
+        "roles": {"realm": [{"name": n, "description": d} for n, d in ROLES.items()]},
+        "clients": [client(c, dev) for c in APPS],
+    }
+    if dev:
+        # Mailpit (see docker-compose.dev.yml): all mail is caught at http://localhost:8025
+        r["smtpServer"] = {"host": "mailpit", "port": "1025", "from": "noreply@carle7.test",
+                           "fromDisplayName": "carle7 (dev)"}
+        r["users"] = [
+            user("admin@carle7.test", "Dev Admin", list(ROLES)),
+            user("alice@carle7.test", "Alice Nobody", []),
+            user("bob@carle7.test", "Bob Newcomer", []),
+        ]
+    else:
+        r["smtpServer"] = {
+            "host": "${SMTP_HOST}", "port": "${SMTP_PORT}", "from": "${SMTP_FROM}",
+            "fromDisplayName": "carle7.com", "auth": "true", "user": "${SMTP_USER}",
+            "password": "${SMTP_PASSWORD}", "starttls": "true",
+        }
+    return r
+
+
+def user(email, full_name, roles):
+    first, _, last = full_name.partition(" ")
+    return {
+        "username": email, "email": email, "emailVerified": True, "enabled": True,
+        "firstName": first, "lastName": last, "realmRoles": roles,
+        "credentials": [{"type": "password", "value": "dev-password-1", "temporary": False}],
+    }
+
+
+for dev, fname in ((False, "realm-prod.json"), (True, "realm-dev.json")):
+    (ROOT / fname).write_text(json.dumps(realm(dev), indent=2) + "\n", encoding="utf-8")
+    print("wrote", fname)
