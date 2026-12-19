@@ -9,6 +9,11 @@
   "verifyEmail": true,
   "resetPasswordAllowed": true,
   "rememberMe": true,
+  "emailTheme": "bp-monitor",
+  "attributes": {
+    "actionTokenGeneratedByUserLifespan.verify-email": "86400",
+    "actionTokenGeneratedByUserLifespan.reset-credentials": "1800"
+  },
   "ssoSessionIdleTimeoutRememberMe": 2592000,
   "ssoSessionMaxLifespanRememberMe": 7776000,
   "editUsernameAllowed": false,

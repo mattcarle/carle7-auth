@@ -44,6 +44,25 @@ docker exec carle7-auth-keycloak-1 sh -c '
 docker compose up -d --force-recreate keycloak
 ```
 
+## Emails (verify email, password reset)
+
+`themes/bp-monitor/email/` holds the wording of the two emails (`messages/messages_en.properties`) and the realm uses it
+(`emailTheme`). Keycloak allows one email theme per realm, so every app's users get these "BP Monitor" emails until that is made
+generic. The links last 24 hours (verify) and 30 minutes (reset), set per action in the realm's `attributes`. The verify wording
+says "24 hours" literally (Keycloak would print 86400 s as "1 day"), so change both together. On the live realm (the import only
+applies to a new realm), set them once, then recreate the container to load the new theme:
+
+```bash
+docker exec carle7-auth-keycloak-1 sh -c '
+  K=/opt/keycloak/bin/kcadm.sh
+  $K config credentials --server http://localhost:8080 --realm master \
+     --user "$KC_BOOTSTRAP_ADMIN_USERNAME" --password "$KC_BOOTSTRAP_ADMIN_PASSWORD"
+  $K update realms/carle7 -s emailTheme=bp-monitor \
+     -s '"'"'attributes."actionTokenGeneratedByUserLifespan.verify-email"=86400'"'"' \
+     -s '"'"'attributes."actionTokenGeneratedByUserLifespan.reset-credentials"=1800'"'"''
+docker compose up -d --force-recreate keycloak
+```
+
 ## "Remember me" lifetimes
 
 Without "Remember me" a login lasts Keycloak's defaults (30 min idle, 10 h max) and its cookie ends with the browser session. With it,
