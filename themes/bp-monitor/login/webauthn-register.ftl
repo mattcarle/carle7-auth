@@ -1,4 +1,5 @@
-<#-- Overrides keycloak.v2: adds a short explanation above the Register button. -->
+<#-- Overrides keycloak.v2: adds a short explanation above the Register button. The script address carries ?v= because browsers
+     cache theme files for 30 days: bump it whenever js/webauthnRegister.js changes. -->
 <#import "template.ftl" as layout>
 <#import "password-commons.ftl" as passwordCommons>
 <#import "buttons.ftl" as buttons>
@@ -26,7 +27,7 @@
 
         <script type="module">
             <#outputformat "JavaScript">
-            import { registerByWebAuthn } from "${url.resourcesPath}/js/webauthnRegister.js";
+            import { registerByWebAuthn } from "${url.resourcesPath}/js/webauthnRegister.js?v=20261219a";
             const registerButton = document.getElementById('registerWebAuthn');
             registerButton.addEventListener("click", function() {
                 const input = {
