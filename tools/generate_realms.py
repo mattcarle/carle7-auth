@@ -14,11 +14,11 @@ PUBLIC = "https://carle7.com"
 
 # clientId -> (display name, path prefix, dev origins the app is reached on while developing)
 APPS = {
-    "bp-monitor": ("BP Monitor", "/bp-monitor", ["5174", "8082"]),
+    "bp-monitor": ("BP Monitor", "/bp-monitor", ["5175", "8082"]),
     "energytracker": ("Energy Tracker", "/energytracker", ["5173", "8443"]),
     "energytracker2": ("Energy Tracker 2", "/energytracker2", ["5173", "8443"]),
     "wordwang": ("WordWang", "/wordwang", ["5174", "8081"]),
-    "portfolio-tracker": ("Portfolio Tracker", "/portfolio-tracker", ["5173", "8080"]),
+    "portfolio-tracker": ("Portfolio Tracker", "/portfolio-tracker", ["5176", "8083"]),
 }
 # clientId -> login theme (a folder under themes/): that app's own look on the login/registration pages.
 LOGIN_THEMES = {"bp-monitor": "bp-monitor"}
@@ -44,7 +44,7 @@ def client(client_id, dev):
     # Redirect URIs are refined per app when each is migrated (phase 3+).
     redirects = [f"{o}{path}/*" for o in origins]
     if dev:
-        redirects += [f"{o}/*" for o in origins if not o.endswith((":5173", ":5174"))]
+        redirects += [f"{o}/*" for o in origins if not o.endswith((":5173", ":5174", ":5175", ":5176"))]
     return {
         "clientId": client_id,
         "name": name,

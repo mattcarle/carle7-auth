@@ -47,7 +47,7 @@
       "clientId": "bp-monitor",
       "name": "BP Monitor",
       "enabled": true,
-      "baseUrl": "http://localhost:5174/bp-monitor/",
+      "baseUrl": "http://localhost:5175/bp-monitor/",
       "protocol": "openid-connect",
       "publicClient": false,
       "secret": "dev-secret-bp-monitor",
@@ -56,8 +56,8 @@
       "directAccessGrantsEnabled": false,
       "serviceAccountsEnabled": false,
       "redirectUris": [
-        "http://localhost:5174/bp-monitor/*",
-        "https://localhost:5174/bp-monitor/*",
+        "http://localhost:5175/bp-monitor/*",
+        "https://localhost:5175/bp-monitor/*",
         "http://localhost:8082/bp-monitor/*",
         "https://localhost:8082/bp-monitor/*",
         "http://localhost:8082/*",
@@ -67,7 +67,7 @@
       "attributes": {
         "login_theme": "bp-monitor",
         "pkce.code.challenge.method": "S256",
-        "post.logout.redirect.uris": "http://localhost:5174/bp-monitor/*##https://localhost:5174/bp-monitor/*##http://localhost:8082/bp-monitor/*##https://localhost:8082/bp-monitor/*##http://localhost:8082/*##https://localhost:8082/*"
+        "post.logout.redirect.uris": "http://localhost:5175/bp-monitor/*##https://localhost:5175/bp-monitor/*##http://localhost:8082/bp-monitor/*##https://localhost:8082/bp-monitor/*##http://localhost:8082/*##https://localhost:8082/*"
       },
       "protocolMappers": [
         {
@@ -212,7 +212,7 @@
       "clientId": "portfolio-tracker",
       "name": "Portfolio Tracker",
       "enabled": true,
-      "baseUrl": "http://localhost:5173/portfolio-tracker/",
+      "baseUrl": "http://localhost:5176/portfolio-tracker/",
       "protocol": "openid-connect",
       "publicClient": false,
       "secret": "dev-secret-portfolio-tracker",
@@ -221,17 +221,17 @@
       "directAccessGrantsEnabled": false,
       "serviceAccountsEnabled": false,
       "redirectUris": [
-        "http://localhost:5173/portfolio-tracker/*",
-        "https://localhost:5173/portfolio-tracker/*",
-        "http://localhost:8080/portfolio-tracker/*",
-        "https://localhost:8080/portfolio-tracker/*",
-        "http://localhost:8080/*",
-        "https://localhost:8080/*"
+        "http://localhost:5176/portfolio-tracker/*",
+        "https://localhost:5176/portfolio-tracker/*",
+        "http://localhost:8083/portfolio-tracker/*",
+        "https://localhost:8083/portfolio-tracker/*",
+        "http://localhost:8083/*",
+        "https://localhost:8083/*"
       ],
       "webOrigins": [],
       "attributes": {
         "pkce.code.challenge.method": "S256",
-        "post.logout.redirect.uris": "http://localhost:5173/portfolio-tracker/*##https://localhost:5173/portfolio-tracker/*##http://localhost:8080/portfolio-tracker/*##https://localhost:8080/portfolio-tracker/*##http://localhost:8080/*##https://localhost:8080/*"
+        "post.logout.redirect.uris": "http://localhost:5176/portfolio-tracker/*##https://localhost:5176/portfolio-tracker/*##http://localhost:8083/portfolio-tracker/*##https://localhost:8083/portfolio-tracker/*##http://localhost:8083/*##https://localhost:8083/*"
       },
       "protocolMappers": [
         {
