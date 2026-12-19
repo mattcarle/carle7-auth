@@ -9,6 +9,8 @@
   "verifyEmail": true,
   "resetPasswordAllowed": true,
   "rememberMe": true,
+  "webAuthnPolicyPasswordlessPasskeysEnabled": true,
+  "webAuthnPolicyPasswordlessRpEntityName": "carle7.com",
   "emailTheme": "carle7",
   "attributes": {
     "actionTokenGeneratedByUserLifespan.verify-email": "86400",

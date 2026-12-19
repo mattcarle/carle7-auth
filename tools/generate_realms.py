@@ -98,6 +98,11 @@ def realm(dev):
         # Without "Remember me": the Keycloak defaults (30 min idle, 10 h max, session cookie). With it: a persistent cookie
         # and these longer limits (they are 0 = "same as normal" by default, which made the checkbox do nothing visible).
         # Apps re-check the login whenever their own short session ends, so this is how long someone stays logged in.
+        # Passkeys (WebAuthn) alongside passwords: the login page offers them in the email field (autofill) and a button.
+        # The relying-party id is left blank, so it follows the host (auth.carle7.com / localhost); the name is what the
+        # browser shows when creating a passkey. Users add one from an app (kc_action=webauthn-register-passwordless).
+        "webAuthnPolicyPasswordlessPasskeysEnabled": True,
+        "webAuthnPolicyPasswordlessRpEntityName": "carle7.com",
         "emailTheme": "carle7",  # themes/carle7/email: the wording of the verify-email and password-reset emails
         # How long the links in those emails work (seconds), per action; the realm-wide default is 5 minutes.
         "attributes": {

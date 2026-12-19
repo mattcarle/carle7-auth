@@ -150,3 +150,6 @@ a { color: var(--bp-accent); }
 /* "Check your email" panel after Forgot password. */
 #kc-email-sent p { margin: 0 0 14px; line-height: 1.5; }
 #kc-email-sent a { font-weight: 600; }
+
+/* Passkey registration: the "Sign out from other devices" checkbox that Keycloak adds is confusing here. */
+#kc-webauthn-settings-form .pf-v5-c-form__group:has(#logout-sessions) { display: none; }
