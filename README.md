@@ -127,7 +127,8 @@ Needs carle7-edge up first (it owns the `carle7-edge` network and routes `auth.c
 master realm). Use an SSH tunnel:
 
 ```bash
-ssh -L 8081:127.0.0.1:8081 carle7      # then browse to http://localhost:8081/admin/
+./admin-tunnel.sh                       # prints the URL: http://localhost:8081/admin/ (Ctrl+C closes the tunnel)
+# or by hand: ssh -L 8081:127.0.0.1:8081 carle7
 ```
 
 **Realm changes:** `--import-realm` only imports a realm that doesn't exist yet, so editing
