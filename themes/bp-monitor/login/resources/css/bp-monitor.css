@@ -122,3 +122,23 @@ a { color: var(--bp-accent); }
 .pf-v5-c-check__label, #kc-form-options label { font-weight: 500; }
 /* Alert text stays normal text; the icon and top rule carry the severity colour. */
 .pf-v5-c-alert__title, .pf-v5-c-alert__title .kc-feedback-text { color: var(--bp-text); font-weight: 600; }
+
+/* Password field: the input group (text box + show/hide button) is the single visual field.
+   It draws one border and one focus ring; its parts draw none. */
+.pf-v5-c-input-group {
+  border: 1px solid var(--bp-muted); border-radius: 10px; background: var(--bp-card); overflow: hidden;
+}
+.pf-v5-c-input-group:focus-within {
+  outline: 3px solid color-mix(in srgb, var(--bp-accent) 55%, transparent); outline-offset: 1px; border-color: var(--bp-accent);
+}
+.pf-v5-c-input-group .pf-v5-c-form-control,
+.pf-v5-c-input-group .pf-v5-c-form-control:focus-within,
+.pf-v5-c-input-group .pf-v5-c-form-control input:focus {
+  border: 0 !important; outline: 0 !important; box-shadow: none !important; border-radius: 0 !important; background: transparent;
+}
+.pf-v5-c-input-group .pf-v5-c-button.pf-m-control {
+  border: 0 !important; border-radius: 0 !important; background: transparent; outline: 0;
+}
+.pf-v5-c-input-group .pf-v5-c-button.pf-m-control:focus-visible { background: color-mix(in srgb, var(--bp-accent) 18%, transparent); }
+.pf-v5-c-input-group .pf-v5-c-button.pf-m-control::before,
+.pf-v5-c-input-group .pf-v5-c-button.pf-m-control::after { display: none; }
