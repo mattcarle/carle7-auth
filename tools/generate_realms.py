@@ -6,6 +6,7 @@ Prod secrets are ${PLACEHOLDERS} that Keycloak fills from environment variables 
 (see docker-compose.yml / .env.example). Dev uses fixed, public, dev-only values.
 """
 import json
+import uuid
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -125,6 +126,8 @@ def realm(dev):
 def user(email, full_name, roles):
     first, _, last = full_name.partition(" ")
     return {
+        # A fixed id (so a stable OIDC `sub`): after `dev-idp.sh reset` the apps' local rows still match these users.
+        "id": str(uuid.uuid5(uuid.NAMESPACE_DNS, email)),
         "username": email, "email": email, "emailVerified": True, "enabled": True,
         "firstName": first, "lastName": last,
         # An imported user gets only the roles listed here. default-roles-<realm> carries offline_access and the

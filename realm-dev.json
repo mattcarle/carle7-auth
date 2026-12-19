@@ -244,6 +244,7 @@
   },
   "users": [
     {
+      "id": "1f135c3c-4f4d-5aa1-b761-84303bd361c8",
       "username": "admin@carle7.test",
       "email": "admin@carle7.test",
       "emailVerified": true,
@@ -264,6 +265,7 @@
       ]
     },
     {
+      "id": "ec440c20-2569-510e-9fe6-06a3f963f6e2",
       "username": "alice@carle7.test",
       "email": "alice@carle7.test",
       "emailVerified": true,
@@ -282,6 +284,7 @@
       ]
     },
     {
+      "id": "e58f472d-744c-5952-a8c6-d44017bb0d7c",
       "username": "bob@carle7.test",
       "email": "bob@carle7.test",
       "emailVerified": true,
