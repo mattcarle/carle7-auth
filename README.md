@@ -70,3 +70,23 @@ Keycloak creates the account at registration and then requires verification befo
 no built-in "verify the email before the account exists" flow, so registering with an address that
 already has an account is reported as "already exists". Making it non-revealing needs a custom
 registration authenticator (a Keycloak extension).
+
+## Admin console setup note (master realm Frontend URL)
+
+The edge blocks the master realm, but by default the admin console loads its login iframe from the
+public hostname (`KC_HOSTNAME`), which fails with *"Timeout when waiting for 3rd party check iframe
+message"*. The fix is a one-off setting stored in Keycloak's database (not in `realm-prod.json`): the
+master realm's **Frontend URL** is `http://localhost:8081`. It survives restarts and is included in
+`backup.sh` dumps, but must be set again on a fresh install (a new, empty database):
+
+```bash
+docker exec carle7-auth-keycloak-1 sh -c '
+  K=/opt/keycloak/bin/kcadm.sh
+  $K config credentials --server http://localhost:8080 --realm master \
+     --user "$KC_BOOTSTRAP_ADMIN_USERNAME" --password "$KC_BOOTSTRAP_ADMIN_PASSWORD"
+  $K update realms/master -s attributes.frontendUrl=http://localhost:8081'
+```
+
+(Or in the console: Master realm > Realm settings > General > Frontend URL.) Note: if you change the
+admin password in the console, the bootstrap variables above no longer match; log in to kcadm with
+the current password instead.
