@@ -44,6 +44,21 @@ docker exec carle7-auth-keycloak-1 sh -c '
 docker compose up -d --force-recreate keycloak
 ```
 
+## "Remember me" lifetimes
+
+Without "Remember me" a login lasts Keycloak's defaults (30 min idle, 10 h max) and its cookie ends with the browser session. With it,
+the cookie is persistent and the limits are 30 days idle / 90 days max (`ssoSessionIdleTimeoutRememberMe` /
+`ssoSessionMaxLifespanRememberMe` in `tools/generate_realms.py`). The apps' own sessions are short and silently re-check the login, so
+this is how long someone stays logged in. The import only applies to a new realm; on the live realm set them once:
+
+```bash
+docker exec carle7-auth-keycloak-1 sh -c '
+  K=/opt/keycloak/bin/kcadm.sh
+  $K config credentials --server http://localhost:8080 --realm master \
+     --user "$KC_BOOTSTRAP_ADMIN_USERNAME" --password "$KC_BOOTSTRAP_ADMIN_PASSWORD"
+  $K update realms/carle7 -s ssoSessionIdleTimeoutRememberMe=2592000 -s ssoSessionMaxLifespanRememberMe=7776000'
+```
+
 ## Local development
 
 ```bash

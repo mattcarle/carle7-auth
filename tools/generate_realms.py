@@ -92,6 +92,11 @@ def realm(dev):
         "verifyEmail": True,
         "resetPasswordAllowed": True,
         "rememberMe": True,
+        # Without "Remember me": the Keycloak defaults (30 min idle, 10 h max, session cookie). With it: a persistent cookie
+        # and these longer limits (they are 0 = "same as normal" by default, which made the checkbox do nothing visible).
+        # Apps re-check the login whenever their own short session ends, so this is how long someone stays logged in.
+        "ssoSessionIdleTimeoutRememberMe": 30 * 24 * 3600,
+        "ssoSessionMaxLifespanRememberMe": 90 * 24 * 3600,
         "editUsernameAllowed": False,
         "sslRequired": "none" if dev else "external",
         "passwordPolicy": "length(10) and notUsername and notEmail",
