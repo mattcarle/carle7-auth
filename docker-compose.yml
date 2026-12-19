@@ -59,6 +59,7 @@ services:
     volumes:
       - ./realm-prod.json:/opt/keycloak/data/import/realm.json:ro
       - ./themes/bp-monitor:/opt/keycloak/themes/bp-monitor:ro
+      - ./themes/carle7:/opt/keycloak/themes/carle7:ro
     ports:
       - "127.0.0.1:8081:8080"
     expose:

@@ -46,21 +46,24 @@ docker compose up -d --force-recreate keycloak
 
 ## Emails (verify email, password reset)
 
-`themes/bp-monitor/email/` holds the wording of the two emails (`messages/messages_en.properties`) and the realm uses it
-(`emailTheme`). Keycloak allows one email theme per realm, so every app's users get these "BP Monitor" emails until that is made
-generic. The links last 24 hours (verify) and 30 minutes (reset), set per action in the realm's `attributes`. The verify wording
-says "24 hours" literally (Keycloak would print 86400 s as "1 day"), so change both together. On the live realm (the import only
-applies to a new realm), set them once, then recreate the container to load the new theme:
+`themes/carle7/email/` holds the wording of the two emails (`messages/messages_en.properties`) and the realm uses it (`emailTheme`;
+Keycloak allows one email theme per realm, so it is shared by all apps). The app's name comes from the link in the email, which carries
+`client_id=<app>`: the `.ftl` files look it up in the `appName.<clientId>` lines, falling back to `appName.default` ("carle7.com").
+Those lines are generated from `APPS` in `tools/generate_realms.py`, so a new app only needs adding there (then `py tools/generate_realms.py`).
+Subjects cannot name the app (Keycloak gives them no arguments), so they are generic. The links last 24 hours (verify) and 30 minutes
+(reset), set per action in the realm's `attributes`; the verify wording says "24 hours" literally (Keycloak would print 86400 s as
+"1 day"), so change both together. On the live realm (the import only applies to a new realm), pull, set them once, and recreate the
+container to mount the new theme folder:
 
 ```bash
 docker exec carle7-auth-keycloak-1 sh -c '
   K=/opt/keycloak/bin/kcadm.sh
   $K config credentials --server http://localhost:8080 --realm master \
      --user "$KC_BOOTSTRAP_ADMIN_USERNAME" --password "$KC_BOOTSTRAP_ADMIN_PASSWORD"
-  $K update realms/carle7 -s emailTheme=bp-monitor \
+  $K update realms/carle7 -s emailTheme=carle7 \
      -s '"'"'attributes."actionTokenGeneratedByUserLifespan.verify-email"=86400'"'"' \
      -s '"'"'attributes."actionTokenGeneratedByUserLifespan.reset-credentials"=1800'"'"''
-docker compose up -d --force-recreate keycloak
+docker compose up -d --force-recreate keycloak   # needed once: mounts themes/carle7
 ```
 
 ## "Remember me" lifetimes
