@@ -49,6 +49,9 @@ def client(client_id, dev):
         "clientId": client_id,
         "name": name,
         "enabled": True,
+        # Where Keycloak's error pages (e.g. "Action expired") send people: its "Back to Application" link only exists
+        # when the client has a baseUrl. The app redirects a logged-out visitor on to the login page.
+        "baseUrl": f"{origins[0]}{path}/",
         "protocol": "openid-connect",
         "publicClient": False,
         "secret": secret,

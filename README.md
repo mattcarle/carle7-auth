@@ -66,6 +66,23 @@ docker exec carle7-auth-keycloak-1 sh -c '
 docker compose up -d --force-recreate keycloak   # needed once: mounts themes/carle7
 ```
 
+## Error pages: the way back
+
+Keycloak's error pages (for example "Action expired" when a reset link is used twice) only show a link back when the client has a
+`baseUrl`, so every client gets one (`https://carle7.com/<app>/`, from `APPS`); the app sends a logged-out visitor on to log in. The BP
+Monitor theme words that link "Log in again". The import only applies to a new realm; on the live realm set it per client, e.g.:
+
+```bash
+docker exec carle7-auth-keycloak-1 sh -c '
+  K=/opt/keycloak/bin/kcadm.sh
+  $K config credentials --server http://localhost:8080 --realm master \
+     --user "$KC_BOOTSTRAP_ADMIN_USERNAME" --password "$KC_BOOTSTRAP_ADMIN_PASSWORD"
+  for c in bp-monitor energytracker energytracker2 wordwang portfolio-tracker; do
+    ID=$($K get clients -r carle7 -q clientId=$c --fields id --format csv --noquotes)
+    $K update clients/$ID -r carle7 -s baseUrl=https://carle7.com/$c/
+  done'
+```
+
 ## "Remember me" lifetimes
 
 Without "Remember me" a login lasts Keycloak's defaults (30 min idle, 10 h max) and its cookie ends with the browser session. With it,
