@@ -22,15 +22,6 @@ function bpMonitorLoginPage() {
     sessionStorage.removeItem(KEY);
     if (field && saved && !field.value) { field.value = saved; }
   }
-  // The account email on "Choose a password" is a normal-looking username field (so password managers pick it up) that
-  // cannot be edited: block typing, pasting, cutting and dropping. The server ignores what is posted for it anyway.
-  var locked = document.querySelector('input[data-locked]');
-  if (locked) {
-    ['beforeinput', 'drop'].forEach(function (type) {
-      locked.addEventListener(type, function (e) { e.preventDefault(); });
-    });
-    locked.addEventListener('keydown', function (e) { if (e.key === 'Backspace' || e.key === 'Delete') { e.preventDefault(); } });
-  }
 }
 // This file is loaded in the page head, before the form exists, so wait for the page.
 if (document.readyState === 'loading') {

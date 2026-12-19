@@ -1,6 +1,5 @@
-<#-- Overrides keycloak.v2: shows the account's email (locked by js/bp-monitor.js, not `readonly`:
-     Chrome's password manager can skip read-only inputs when looking for the username) above the new-password fields, so password managers
-     (Google, 1Password, ...) know which account the new password belongs to and offer to save it under that email. -->
+<#-- Overrides keycloak.v2: shows the account's email (display-only) above the new-password fields and carries it in a hidden
+     username input, so password managers (Google, 1Password, ...) know which account the new password belongs to. -->
 <#import "template.ftl" as layout>
 <#import "password-commons.ftl" as passwordCommons>
 <#import "field.ftl" as field>
@@ -12,11 +11,12 @@
         ${msg("updatePasswordTitle")}
     <#elseif section = "form">
         <form id="kc-passwd-update-form" class="${properties.kcFormClass!}" onsubmit="login.disabled = true; return true;" action="${url.loginAction}" method="post" novalidate="novalidate">
-            <@field.group name="username" label=msg("email")>
-                <span class="${properties.kcInputClass!}">
-                    <input id="username" name="username" type="text" value="${(user.email)!(username)!''}" autocomplete="username"
-                           aria-readonly="true" data-locked="true"/>
-                </span>
+            <#-- Google's pattern for change-password forms: a hidden username input holding the account email (the form's
+                 only field named username), so password managers save/update the new password under it. The visible
+                 email below is display-only. -->
+            <input type="text" id="username" name="username" value="${(user.email)!(username)!''}" autocomplete="username" hidden/>
+            <@field.group name="account-email" label=msg("email")>
+                <div id="account-email" class="${properties.kcInputClass!}" aria-readonly="true">${(user.email)!(username)!''}</div>
             </@field.group>
             <@field.password name="password-new" label=msg("passwordNew") fieldName="password" autocomplete="new-password" autofocus=true />
             <@field.password name="password-confirm" label=msg("passwordConfirm") autocomplete="new-password" />
