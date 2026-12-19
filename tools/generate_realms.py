@@ -126,7 +126,10 @@ def user(email, full_name, roles):
     first, _, last = full_name.partition(" ")
     return {
         "username": email, "email": email, "emailVerified": True, "enabled": True,
-        "firstName": first, "lastName": last, "realmRoles": roles,
+        "firstName": first, "lastName": last,
+        # An imported user gets only the roles listed here. default-roles-<realm> carries offline_access and the
+        # account client's view-profile / manage-account, without which the Account console fails with a 401.
+        "realmRoles": ["default-roles-carle7", *roles],
         "credentials": [{"type": "password", "value": "dev-password-1", "temporary": False}],
     }
 

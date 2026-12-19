@@ -251,6 +251,7 @@
       "firstName": "Dev",
       "lastName": "Admin",
       "realmRoles": [
+        "default-roles-carle7",
         "energytracker-admin",
         "wordwang-admin"
       ],
@@ -269,7 +270,9 @@
       "enabled": true,
       "firstName": "Alice",
       "lastName": "Nobody",
-      "realmRoles": [],
+      "realmRoles": [
+        "default-roles-carle7"
+      ],
       "credentials": [
         {
           "type": "password",
@@ -285,7 +288,9 @@
       "enabled": true,
       "firstName": "Bob",
       "lastName": "Newcomer",
-      "realmRoles": [],
+      "realmRoles": [
+        "default-roles-carle7"
+      ],
       "credentials": [
         {
           "type": "password",
