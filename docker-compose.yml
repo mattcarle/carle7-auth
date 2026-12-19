@@ -58,6 +58,7 @@ services:
       PORTFOLIO_TRACKER_CLIENT_SECRET: ${PORTFOLIO_TRACKER_CLIENT_SECRET:?see .env.example}
     volumes:
       - ./realm-prod.json:/opt/keycloak/data/import/realm.json:ro
+      - ./themes/bp-monitor:/opt/keycloak/themes/bp-monitor:ro
     ports:
       - "127.0.0.1:8081:8080"
     expose:

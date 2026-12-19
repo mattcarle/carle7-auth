@@ -22,6 +22,28 @@ login). One confidential OIDC client per app (`bp-monitor`, `energytracker`, `en
 | `docker-compose.dev.yml` | Local: Keycloak on `localhost:8180` + Mailpit on `localhost:8025`. |
 | `backup.sh` | Daily `pg_dump` to `~/docker-backup/carle7-auth` (14 days kept). |
 
+## Per-app login theme
+
+`themes/bp-monitor/` is a Keycloak login theme (child of the standard `keycloak.v2` theme: colours, spacing, wording and logo
+only, so the security behaviour is Keycloak's own). It is used for the `bp-monitor` client's login, registration, verify-email,
+password and error pages. Its colours mirror `bp-monitor/frontend/src/styles.css`; keep the two in step. To theme another app,
+add a folder under `themes/`, mount it in both compose files and add it to `LOGIN_THEMES` in `tools/generate_realms.py`.
+New accounts register with email + name, verify the email, then choose a password (Keycloak's flow).
+Not themed: emails (one email theme per realm) and the account console behind the "Account" link.
+
+**On the production server** the realm already exists, so the client setting is not re-imported. After adding or renaming a
+theme, set it once on the client (and recreate the container, since production caches themes):
+
+```bash
+docker exec carle7-auth-keycloak-1 sh -c '
+  K=/opt/keycloak/bin/kcadm.sh
+  $K config credentials --server http://localhost:8080 --realm master \
+     --user "$KC_BOOTSTRAP_ADMIN_USERNAME" --password "$KC_BOOTSTRAP_ADMIN_PASSWORD"
+  ID=$($K get clients -r carle7 -q clientId=bp-monitor --fields id --format csv --noquotes)
+  $K update clients/$ID -r carle7 -s attributes.login_theme=bp-monitor'
+docker compose up -d --force-recreate keycloak
+```
+
 ## Local development
 
 ```bash

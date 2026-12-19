@@ -55,6 +55,7 @@
       ],
       "webOrigins": [],
       "attributes": {
+        "login_theme": "bp-monitor",
         "pkce.code.challenge.method": "S256",
         "post.logout.redirect.uris": "http://localhost:5174/bp-monitor/*##https://localhost:5174/bp-monitor/*##http://localhost:8082/bp-monitor/*##https://localhost:8082/bp-monitor/*##http://localhost:8082/*##https://localhost:8082/*"
       },

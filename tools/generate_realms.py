@@ -19,6 +19,8 @@ APPS = {
     "wordwang": ("WordWang", "/wordwang", ["5174", "8081"]),
     "portfolio-tracker": ("Portfolio Tracker", "/portfolio-tracker", ["5173", "8080"]),
 }
+# clientId -> login theme (a folder under themes/): that app's own look on the login/registration pages.
+LOGIN_THEMES = {"bp-monitor": "bp-monitor"}
 # Roles only gate the restricted apps; bp-monitor and portfolio-tracker are open to any account.
 ROLES = {
     "energytracker-admin": "Full access to Energy Tracker (both instances)",
@@ -56,6 +58,7 @@ def client(client_id, dev):
         "redirectUris": redirects,
         "webOrigins": [],
         "attributes": {
+            **({"login_theme": LOGIN_THEMES[client_id]} if client_id in LOGIN_THEMES else {}),
             "pkce.code.challenge.method": "S256",
             "post.logout.redirect.uris": "##".join(redirects),
         },

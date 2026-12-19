@@ -1,0 +1,124 @@
+/* BP Monitor look for Keycloak's PatternFly 5 login pages. The tokens mirror bp-monitor's frontend/src/styles.css,
+   so keep the two in step if the app's palette changes. */
+:root {
+  --bp-bg:#f3f6f6; --bp-card:#fff; --bp-text:#18232b; --bp-muted:#5a6b78; --bp-accent:#0f766e; --bp-accent-text:#fff;
+  --bp-err:#b42318; --bp-line:#dbe3e6; --bp-shadow:0 1px 3px rgba(16,36,48,.12);
+  --bp-font:system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bp-bg:#0e1517; --bp-card:#162024; --bp-text:#e5eef0; --bp-muted:#97a9b3; --bp-accent:#2dd4bf; --bp-accent-text:#032b27;
+    --bp-err:#ff8a80; --bp-line:#2a3a41; --bp-shadow:none;
+  }
+}
+
+/* PatternFly's own tokens, pointed at ours, so its components follow the palette without per-component rules. */
+:root, .pf-v5-theme-dark {
+  --pf-v5-global--primary-color--100: var(--bp-accent);
+  --pf-v5-global--primary-color--200: var(--bp-accent);
+  --pf-v5-global--link--Color: var(--bp-accent);
+  --pf-v5-global--link--Color--hover: var(--bp-accent);
+  --pf-v5-global--link--Color--light: var(--bp-accent);
+  --pf-v5-global--Color--100: var(--bp-text);
+  --pf-v5-global--Color--200: var(--bp-muted);
+  --pf-v5-global--BackgroundColor--100: var(--bp-card);
+  --pf-v5-global--BackgroundColor--200: var(--bp-bg);
+  --pf-v5-global--BorderColor--100: var(--bp-muted);
+  --pf-v5-global--BorderColor--200: var(--bp-line);
+  --pf-v5-global--danger-color--100: var(--bp-err);
+  --pf-v5-global--FontFamily--text: var(--bp-font);
+  --pf-v5-global--FontFamily--heading: var(--bp-font);
+  --pf-v5-global--BorderRadius--sm: 10px;
+  color-scheme: light dark;
+}
+
+/* Page: a single centred card on a plain background, like BP Monitor's own sign-in pages. */
+html, body, #keycloak-bg, .pf-v5-c-login {
+  background: var(--bp-bg) !important;
+  color: var(--bp-text);
+  font: 16px/1.45 var(--bp-font);
+}
+.pf-v5-c-login { min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.pf-v5-c-login__container { display: block; width: 100%; max-width: 420px; margin: 0 auto; padding: 0; }
+.pf-v5-c-login__header { text-align: center; margin: 0 0 14px; padding: 0; }
+.pf-v5-c-login__main {
+  width: 100%; margin: 0; padding: 24px;
+  background: var(--bp-card); border: 1px solid var(--bp-line); border-radius: 14px; box-shadow: var(--bp-shadow);
+}
+.pf-v5-c-login__main-header { padding: 0; margin: 0 0 6px; border: 0; text-align: left; }
+.pf-v5-c-login__main-body, .pf-v5-c-login__main-footer { padding: 0; }
+.pf-v5-c-login__main-footer { margin-top: 20px; }
+
+/* Brand: BP Monitor's icon and name in place of the realm name. */
+.pf-v5-c-login__header .pf-v5-c-brand {
+  display: inline-flex; align-items: center; gap: 10px; height: auto; font-size: 1.15rem; font-weight: 700; color: var(--bp-text);
+}
+.pf-v5-c-login__header .pf-v5-c-brand::before {
+  content: ""; width: 34px; height: 34px; flex: none;
+  background: url("../img/logo.svg") center / contain no-repeat;
+}
+
+/* Headings and text. */
+.pf-v5-c-title.pf-m-3xl, .pf-v5-c-login__main-header .pf-v5-c-title { font-size: 1.5rem; font-weight: 700; line-height: 1.25; margin: 0; }
+.pf-v5-c-login__main-header-desc, .pf-v5-c-helper-text__item-text { color: var(--bp-muted); }
+.pf-m-error .pf-v5-c-helper-text__item-text { color: var(--bp-err); }
+a { color: var(--bp-accent); }
+
+/* Forms: BP Monitor's field style (46px tall, 10px radius, bold small labels). */
+.pf-v5-c-form { --pf-v5-c-form--GridGap: 0; }
+.pf-v5-c-form__group { margin: 0; }
+.pf-v5-c-form__label-text { font-weight: 600; font-size: .95rem; color: var(--bp-text); }
+.pf-v5-c-form__group-label { margin: 14px 0 4px; padding: 0; }
+.pf-v5-c-form-control {
+  --pf-v5-c-form-control--BorderColor: var(--bp-muted);
+  --pf-v5-c-form-control--hover--BorderColor: var(--bp-muted);
+  --pf-v5-c-form-control--focus--BorderColor: var(--bp-accent);
+  min-height: 46px; border: 1px solid var(--bp-muted); border-radius: 10px; background: var(--bp-card); color: var(--bp-text);
+}
+.pf-v5-c-form-control::before, .pf-v5-c-form-control::after { display: none; }
+.pf-v5-c-form-control input, input.pf-v5-c-form-control { min-height: 44px; padding: 10px 12px; font: inherit; color: inherit; background: transparent; }
+.pf-v5-c-form-control:focus-within, input.pf-v5-c-form-control:focus {
+  outline: 3px solid color-mix(in srgb, var(--bp-accent) 55%, transparent); outline-offset: 1px; border-color: var(--bp-accent);
+}
+.pf-v5-c-form-control[aria-invalid="true"], .pf-m-error .pf-v5-c-form-control { border-color: var(--bp-err); }
+.pf-v5-c-input-group { gap: 0; }
+.pf-v5-c-input-group .pf-v5-c-button.pf-m-control { min-height: 46px; border-radius: 0 10px 10px 0; color: var(--bp-muted); background: var(--bp-card); border: 1px solid var(--bp-muted); border-left: 0; }
+.pf-v5-c-check__label { font-weight: 500; }
+.pf-v5-c-check__input { accent-color: var(--bp-accent); }
+
+/* Buttons. */
+.pf-v5-c-button.pf-m-primary {
+  min-height: 46px; padding: 11px 16px; margin-top: 14px; border: 1px solid transparent; border-radius: 10px;
+  background: var(--bp-accent); color: var(--bp-accent-text); font: inherit; font-weight: 700;
+}
+.pf-v5-c-button.pf-m-primary:hover, .pf-v5-c-button.pf-m-primary:focus { background: var(--bp-accent); filter: brightness(1.08); }
+.pf-v5-c-button.pf-m-secondary, .pf-v5-c-button.pf-m-link { color: var(--bp-accent); border-radius: 10px; }
+.pf-v5-c-button.pf-m-secondary { border: 1px solid var(--bp-accent); background: transparent; min-height: 46px; }
+.pf-v5-c-button:focus-visible { outline: 3px solid color-mix(in srgb, var(--bp-accent) 55%, transparent); outline-offset: 1px; }
+
+/* Links under the form ("Forgot password?", "New to carle7.com? Create an account"). */
+#kc-registration, .pf-v5-c-login__main-footer-band { text-align: center; color: var(--bp-muted); font-size: .95rem; margin-top: 16px; padding: 0; border: 0; background: none; }
+.pf-v5-c-login__main-footer-band-item { margin: 0; }
+.pf-v5-c-login__main-footer-links, .pf-v5-c-login__footer { display: none; }
+
+/* Alerts keep PatternFly's structure, in BP Monitor's colours. */
+.pf-v5-c-alert { border-radius: 10px; }
+
+/* ---- refinements after checking against the app ---- */
+/* Keycloak upper-cases and letter-spaces the header; BP Monitor's brand is plain "BP Monitor". */
+#kc-header-wrapper, .pf-v5-c-login__header .pf-v5-c-brand { text-transform: none; letter-spacing: 0; font-family: var(--bp-font); }
+/* The wrapper draws the border; the input inside must not draw a second one. */
+.pf-v5-c-form-control > input, .pf-v5-c-form-control input[type] {
+  border: 0 !important; outline: 0 !important; box-shadow: none !important; background: transparent !important; border-radius: 10px;
+}
+/* Password field + show/hide button read as one control. */
+.pf-v5-c-input-group__item.pf-m-fill .pf-v5-c-form-control { border-radius: 10px 0 0 10px; }
+.pf-v5-c-input-group .pf-v5-c-button.pf-m-control { border-radius: 0 10px 10px 0; }
+.pf-v5-c-form__group-label { margin-top: 14px; }
+/* Tighter gaps under the button. */
+.pf-v5-c-login__main-footer { margin-top: 8px; }
+.pf-v5-c-form__actions { margin-top: 0; }
+#kc-form-options, .pf-v5-c-form__helper-text { margin-top: 8px; }
+.pf-v5-c-check__label, #kc-form-options label { font-weight: 500; }
+/* Alert text stays normal text; the icon and top rule carry the severity colour. */
+.pf-v5-c-alert__title, .pf-v5-c-alert__title .kc-feedback-text { color: var(--bp-text); font-weight: 600; }

@@ -50,6 +50,7 @@
       ],
       "webOrigins": [],
       "attributes": {
+        "login_theme": "bp-monitor",
         "pkce.code.challenge.method": "S256",
         "post.logout.redirect.uris": "https://carle7.com/bp-monitor/*"
       },
