@@ -152,8 +152,13 @@ a { color: var(--bp-accent); }
 #kc-email-sent a { font-weight: 600; }
 
 /* Passkey registration: the "Sign out from other devices" checkbox that Keycloak adds is confusing here. */
-#kc-webauthn-settings-form .pf-v5-c-form__group:has(#logout-sessions) { display: none; }
+#register .pf-v5-c-check:has(#logout-sessions) { display: none; }
 
 /* "Sign in with Passkey": Keycloak only gives it a top margin on wide screens, so on phones it touched "Log in". */
 #authenticateWebAuthnButton { margin-top: 16px; }
 #passkey-intro { margin: 0 0 16px; color: var(--bp-muted); font-size: .95rem; }
+
+/* Passkey registration: Register (primary) and Cancel (secondary, in its own form) must be the same size and line up. */
+#registerWebAuthn, #cancelWebAuthnAIA { box-sizing: border-box; height: 46px; min-height: 46px; padding: 0 16px; margin: 14px 0 0; }
+#kc-webauthn-settings-form { margin: 0; }
+#registerWebAuthn { margin-right: 12px; }
