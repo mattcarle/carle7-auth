@@ -144,8 +144,8 @@ a { color: var(--bp-accent); }
 .pf-v5-c-input-group .pf-v5-c-button.pf-m-control::after { display: none; }
 
 /* The read-only account email on the "Choose a password" page looks like a disabled field. */
-#username[readonly] { opacity: .75; cursor: default; }
-.pf-v5-c-form-control:has(#username[readonly]) { background: color-mix(in srgb, var(--bp-muted) 14%, var(--bp-card)); }
+#username[data-locked] { opacity: .75; cursor: default; }
+.pf-v5-c-form-control:has(#username[data-locked]) { background: color-mix(in srgb, var(--bp-muted) 14%, var(--bp-card)); }
 
 /* "Check your email" panel after Forgot password. */
 #kc-email-sent p { margin: 0 0 14px; line-height: 1.5; }
