@@ -153,3 +153,7 @@ a { color: var(--bp-accent); }
 
 /* Passkey registration: the "Sign out from other devices" checkbox that Keycloak adds is confusing here. */
 #kc-webauthn-settings-form .pf-v5-c-form__group:has(#logout-sessions) { display: none; }
+
+/* "Sign in with Passkey": Keycloak only gives it a top margin on wide screens, so on phones it touched "Log in". */
+#authenticateWebAuthnButton { margin-top: 16px; }
+#passkey-intro { margin: 0 0 16px; color: var(--bp-muted); font-size: .95rem; }
