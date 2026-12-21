@@ -24,7 +24,8 @@ APPS = {
 LOGIN_THEMES = {"bp-monitor": "bp-monitor"}
 # Roles only gate the restricted apps; bp-monitor and portfolio-tracker are open to any account.
 ROLES = {
-    "energytracker-admin": "Full access to Energy Tracker (both instances)",
+    "energytracker-admin": "Full access to Energy Tracker (both instances): data, Growatt, setup",
+    "energytracker-user": "View-only access to Energy Tracker (both instances)",
     "wordwang-admin": "WordWang admin pages",
 }
 
@@ -131,7 +132,7 @@ def realm(dev):
         r["users"] = [
             user("admin@carle7.test", "Dev Admin", list(ROLES)),
             user("alice@carle7.test", "Alice Nobody", []),
-            user("bob@carle7.test", "Bob Newcomer", []),
+            user("bob@carle7.test", "Bob Newcomer", ["energytracker-user"]),
         ]
     else:
         r["smtpServer"] = {

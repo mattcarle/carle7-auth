@@ -34,7 +34,11 @@
     "realm": [
       {
         "name": "energytracker-admin",
-        "description": "Full access to Energy Tracker (both instances)"
+        "description": "Full access to Energy Tracker (both instances): data, Growatt, setup"
+      },
+      {
+        "name": "energytracker-user",
+        "description": "View-only access to Energy Tracker (both instances)"
       },
       {
         "name": "wordwang-admin",
