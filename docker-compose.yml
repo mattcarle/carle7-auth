@@ -61,6 +61,7 @@ services:
       - ./themes/bp-monitor:/opt/keycloak/themes/bp-monitor:ro
       - ./themes/energytracker:/opt/keycloak/themes/energytracker:ro
       - ./themes/wordwang:/opt/keycloak/themes/wordwang:ro
+      - ./themes/portfolio-tracker:/opt/keycloak/themes/portfolio-tracker:ro
       - ./themes/carle7:/opt/keycloak/themes/carle7:ro
     ports:
       - "127.0.0.1:8081:8080"

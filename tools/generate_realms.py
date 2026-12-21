@@ -21,12 +21,15 @@ APPS = {
     "portfolio-tracker": ("Portfolio Tracker", "/portfolio-tracker", ["5176", "8083"]),
 }
 # clientId -> login theme (a folder under themes/): that app's own look on the login/registration pages.
-LOGIN_THEMES = {"bp-monitor": "bp-monitor", "energytracker": "energytracker", "energytracker2": "energytracker", "wordwang": "wordwang"}
-# Roles only gate the restricted apps; bp-monitor and portfolio-tracker are open to any account.
+LOGIN_THEMES = {"bp-monitor": "bp-monitor", "energytracker": "energytracker", "energytracker2": "energytracker", "wordwang": "wordwang",
+                "portfolio-tracker": "portfolio-tracker"}
+# Roles gate the restricted apps (energytracker, wordwang) and the admin areas of the open ones: bp-monitor is open to any
+# account, portfolio-tracker is open to any account too and its administration needs portfolio-tracker-admin.
 ROLES = {
     "energytracker-admin": "Full access to Energy Tracker (both instances): data, Growatt, setup",
     "energytracker-user": "View-only access to Energy Tracker (both instances)",
     "wordwang-admin": "WordWang admin pages",
+    "portfolio-tracker-admin": "Portfolio Tracker administration (users, securities)",
 }
 
 

@@ -43,6 +43,10 @@
       {
         "name": "wordwang-admin",
         "description": "WordWang admin pages"
+      },
+      {
+        "name": "portfolio-tracker-admin",
+        "description": "Portfolio Tracker administration (users, securities)"
       }
     ]
   },
@@ -237,6 +241,7 @@
       ],
       "webOrigins": [],
       "attributes": {
+        "login_theme": "portfolio-tracker",
         "pkce.code.challenge.method": "S256",
         "post.logout.redirect.uris": "http://localhost:5176/portfolio-tracker/*##https://localhost:5176/portfolio-tracker/*##http://localhost:8083/portfolio-tracker/*##https://localhost:8083/portfolio-tracker/*##http://localhost:8083/*##https://localhost:8083/*"
       },
@@ -276,7 +281,8 @@
         "default-roles-carle7",
         "energytracker-admin",
         "energytracker-user",
-        "wordwang-admin"
+        "wordwang-admin",
+        "portfolio-tracker-admin"
       ],
       "credentials": [
         {

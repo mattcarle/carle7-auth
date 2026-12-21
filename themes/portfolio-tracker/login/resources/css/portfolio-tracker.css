@@ -1,0 +1,12 @@
+/* Portfolio Tracker palette on top of the shared (bp-monitor) layout rules. The values mirror portfolio_tracker's
+   frontend/src/styles.css (blue accent); keep them in step if the app's palette changes. */
+:root {
+  --bp-bg:#f4f6f8; --bp-card:#fff; --bp-text:#1d2733; --bp-muted:#5b6b7b; --bp-accent:#1f6feb; --bp-accent-text:#fff;
+  --bp-err:#b42318; --bp-line:#dde3ea; --bp-shadow:0 1px 3px rgba(29,39,51,.10);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bp-bg:#10151b; --bp-card:#19212a; --bp-text:#e6edf3; --bp-muted:#9aa7b4; --bp-accent:#58a6ff; --bp-accent-text:#06213f;
+    --bp-err:#ff8a80; --bp-line:#2b3641; --bp-shadow:none;
+  }
+}
