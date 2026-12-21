@@ -130,8 +130,8 @@ Needs carle7-edge up first (it owns the `carle7-edge` network and routes `auth.c
 master realm). Use an SSH tunnel:
 
 ```bash
-./admin-tunnel.sh                       # prints the URL: http://localhost:8081/admin/ (Ctrl+C closes the tunnel)
-# or by hand: ssh -L 8081:127.0.0.1:8081 carle7
+./admin-tunnel.sh                       # prints the URL: http://localhost:8190/admin/ (Ctrl+C closes the tunnel)
+# or by hand: ssh -L 8190:127.0.0.1:8081 carle7
 ```
 
 **Realm changes:** `--import-realm` only imports a realm that doesn't exist yet, so editing
@@ -156,7 +156,7 @@ registration authenticator (a Keycloak extension).
 The edge blocks the master realm, but by default the admin console loads its login iframe from the
 public hostname (`KC_HOSTNAME`), which fails with *"Timeout when waiting for 3rd party check iframe
 message"*. The fix is a one-off setting stored in Keycloak's database (not in `realm-prod.json`): the
-master realm's **Frontend URL** is `http://localhost:8081`. It survives restarts and is included in
+master realm's **Frontend URL** is `http://localhost:8190`. It survives restarts and is included in
 `backup.sh` dumps, but must be set again on a fresh install (a new, empty database):
 
 ```bash
@@ -164,7 +164,7 @@ docker exec carle7-auth-keycloak-1 sh -c '
   K=/opt/keycloak/bin/kcadm.sh
   $K config credentials --server http://localhost:8080 --realm master \
      --user "$KC_BOOTSTRAP_ADMIN_USERNAME" --password "$KC_BOOTSTRAP_ADMIN_PASSWORD"
-  $K update realms/master -s attributes.frontendUrl=http://localhost:8081'
+  $K update realms/master -s attributes.frontendUrl=http://localhost:8190'
 ```
 
 (Or in the console: Master realm > Realm settings > General > Frontend URL.) Note: if you change the

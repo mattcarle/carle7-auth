@@ -4,12 +4,12 @@
 #
 #   ./admin-tunnel.sh            # then browse to the URL it prints
 #
-# The local port is fixed at 8081: Keycloak's admin address is pinned to http://localhost:8081 (KC_HOSTNAME_ADMIN and the
+# The local port is fixed at 8190: Keycloak's admin address is pinned to http://localhost:8190 (KC_HOSTNAME_ADMIN and the
 # master realm's Frontend URL, see README, "Admin console"), so any other port answers 404.
 set -euo pipefail
 
 host="${SSH_HOST:-carle7}"
-port=8081
+port=8190
 
 if (echo >"/dev/tcp/127.0.0.1/$port") 2>/dev/null; then
   echo "Port $port is already in use - is a tunnel already running? Stop it first (or just use it)." >&2

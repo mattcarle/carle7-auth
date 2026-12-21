@@ -34,8 +34,8 @@ services:
       KC_HOSTNAME: https://auth.carle7.com
       # The admin console is NOT reachable from the internet (the edge blocks /admin and the master
       # realm). It is reached through an SSH tunnel to the loopback-only port published below:
-      #   ssh -L 8081:127.0.0.1:8081 carle7   ->   http://localhost:8081/admin/
-      KC_HOSTNAME_ADMIN: http://localhost:8081
+      #   ssh -L 8190:127.0.0.1:8081 carle7   ->   http://localhost:8190/admin/
+      KC_HOSTNAME_ADMIN: http://localhost:8190
       KC_HTTP_ENABLED: "true"
       KC_PROXY_HEADERS: xforwarded
       KC_HEALTH_ENABLED: "true"
