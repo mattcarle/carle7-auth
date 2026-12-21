@@ -18,6 +18,7 @@ services:
       - ./realm-dev.json:/opt/keycloak/data/import/realm.json:ro
       - ./themes/bp-monitor:/opt/keycloak/themes/bp-monitor:ro
       - ./themes/energytracker:/opt/keycloak/themes/energytracker:ro
+      - ./themes/wordwang:/opt/keycloak/themes/wordwang:ro
       - ./themes/carle7:/opt/keycloak/themes/carle7:ro
     ports:
       - "8180:8080"

@@ -195,6 +195,7 @@
       ],
       "webOrigins": [],
       "attributes": {
+        "login_theme": "wordwang",
         "pkce.code.challenge.method": "S256",
         "post.logout.redirect.uris": "http://localhost:5174/wordwang/*##https://localhost:5174/wordwang/*##http://localhost:8081/wordwang/*##https://localhost:8081/wordwang/*##http://localhost:8081/*##https://localhost:8081/*"
       },

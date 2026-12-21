@@ -1,0 +1,13 @@
+/* WordWang palette on top of the shared (bp-monitor) layout rules. The values mirror wordwang's frontend/src/index.css
+   (pink accent); keep them in step if the app's palette changes. The light-mode accent is a slightly deeper pink than the
+   app's #ff4f8f so white button text and link text stay readable. */
+:root {
+  --bp-bg:#fff3f7; --bp-card:#fff; --bp-text:#33101f; --bp-muted:#7d5468; --bp-accent:#d6286f; --bp-accent-text:#fff;
+  --bp-err:#b42318; --bp-line:#f6d9e6; --bp-shadow:0 1px 3px rgba(51,16,31,.10);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bp-bg:#1f1420; --bp-card:#2b1926; --bp-text:#fdeef5; --bp-muted:#c9a0b7; --bp-accent:#ff8fbe; --bp-accent-text:#3a0a22;
+    --bp-err:#ff7a90; --bp-line:#45283a; --bp-shadow:none;
+  }
+}

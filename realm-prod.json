@@ -175,6 +175,7 @@
       ],
       "webOrigins": [],
       "attributes": {
+        "login_theme": "wordwang",
         "pkce.code.challenge.method": "S256",
         "post.logout.redirect.uris": "https://carle7.com/wordwang/*"
       },
