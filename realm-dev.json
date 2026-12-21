@@ -111,6 +111,7 @@
       ],
       "webOrigins": [],
       "attributes": {
+        "login_theme": "energytracker",
         "pkce.code.challenge.method": "S256",
         "post.logout.redirect.uris": "http://localhost:5173/energytracker/*##https://localhost:5173/energytracker/*##http://localhost:8443/energytracker/*##https://localhost:8443/energytracker/*##http://localhost:8443/*##https://localhost:8443/*"
       },
@@ -152,6 +153,7 @@
       ],
       "webOrigins": [],
       "attributes": {
+        "login_theme": "energytracker",
         "pkce.code.challenge.method": "S256",
         "post.logout.redirect.uris": "http://localhost:5173/energytracker2/*##https://localhost:5173/energytracker2/*##http://localhost:8443/energytracker2/*##https://localhost:8443/energytracker2/*##http://localhost:8443/*##https://localhost:8443/*"
       },

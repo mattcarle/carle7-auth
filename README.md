@@ -28,6 +28,8 @@ login). One confidential OIDC client per app (`bp-monitor`, `energytracker`, `en
 only, so the security behaviour is Keycloak's own). It is used for the `bp-monitor` client's login, registration, verify-email,
 password and error pages. Its colours mirror `bp-monitor/frontend/src/styles.css`; keep the two in step. To theme another app,
 add a folder under `themes/`, mount it in both compose files and add it to `LOGIN_THEMES` in `tools/generate_realms.py`.
+`themes/energytracker/` is a child of the bp-monitor theme (purple palette, bolt logo, wording) used by both `energytracker` and
+`energytracker2`; a stylesheet change there needs its `?v=` in `theme.properties` bumped.
 New accounts register with email + name, verify the email, then choose a password (Keycloak's flow).
 Not themed: emails (one email theme per realm) and the account console behind the "Account" link.
 

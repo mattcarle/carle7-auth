@@ -1,0 +1,13 @@
+/* Energy Tracker palette on top of the shared (bp-monitor) layout rules. The values mirror energytracker's
+   frontend/src/index.css (purple accent); keep them in step if the app's palette changes. The accent is a slightly
+   deeper purple than the app's #aa3bff so white button text and link text stay readable. */
+:root {
+  --bp-bg:#f6f4fa; --bp-card:#fff; --bp-text:#08060d; --bp-muted:#6b6375; --bp-accent:#8b2fd6; --bp-accent-text:#fff;
+  --bp-err:#b42318; --bp-line:#e5e4e7; --bp-shadow:0 1px 3px rgba(8,6,13,.10);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bp-bg:#0f1015; --bp-card:#16171d; --bp-text:#f3f4f6; --bp-muted:#9ca3af; --bp-accent:#c084fc; --bp-accent-text:#220a3a;
+    --bp-err:#ff8a80; --bp-line:#2e303a; --bp-shadow:none;
+  }
+}
