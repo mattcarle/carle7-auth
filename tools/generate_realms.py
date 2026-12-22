@@ -33,6 +33,14 @@ ROLES = {
 }
 
 
+# The shared Demo account: anyone can try the apps in DEMO_CLIENTS without registering. Its password is public on purpose
+# (it is also written in the login theme's login.ftl, which shows a "Log in as Demo" link for these clients: keep the two in
+# step). It has no roles at all, so it cannot reach the Keycloak account console and change the shared password.
+DEMO_EMAIL = "demo@carle7.com"
+DEMO_PASSWORD = "demo-try-it-out"
+DEMO_CLIENTS = {"bp-monitor", "portfolio-tracker"}
+
+
 def secret_name(client_id: str) -> str:
     return client_id.upper().replace("-", "_") + "_CLIENT_SECRET"
 
@@ -67,6 +75,7 @@ def client(client_id, dev):
         "webOrigins": [],
         "attributes": {
             **({"login_theme": LOGIN_THEMES[client_id]} if client_id in LOGIN_THEMES else {}),
+            **({"demo_login": "true"} if client_id in DEMO_CLIENTS else {}),
             "pkce.code.challenge.method": "S256",
             "post.logout.redirect.uris": "##".join(redirects),
         },
@@ -136,6 +145,7 @@ def realm(dev):
             user("admin@carle7.test", "Dev Admin", list(ROLES)),
             user("alice@carle7.test", "Alice Nobody", []),
             user("bob@carle7.test", "Bob Newcomer", ["energytracker-user"]),
+            demo_user(),
         ]
     else:
         r["smtpServer"] = {
@@ -143,7 +153,17 @@ def realm(dev):
             "fromDisplayName": "carle7.com", "auth": "true", "user": "${SMTP_USER}",
             "password": "${SMTP_PASSWORD}", "starttls": "true",
         }
+        # Realm import only happens when the realm does not exist yet; on the live realm the Demo user is created with kcadm
+        # (see README). It is listed here so a rebuilt realm has it too.
+        r["users"] = [demo_user()]
     return r
+
+
+def demo_user():
+    user_ = user(DEMO_EMAIL, "Demo Account", [])
+    user_["realmRoles"] = []  # not even default-roles-carle7: no account console access
+    user_["credentials"] = [{"type": "password", "value": DEMO_PASSWORD, "temporary": False}]
+    return user_
 
 
 def user(email, full_name, roles):

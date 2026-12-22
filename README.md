@@ -170,3 +170,29 @@ docker exec carle7-auth-keycloak-1 sh -c '
 (Or in the console: Master realm > Realm settings > General > Frontend URL.) Note: if you change the
 admin password in the console, the bootstrap variables above no longer match; log in to kcadm with
 the current password instead.
+
+## Demo account
+
+`demo@carle7.com` (first name Demo, last name Account) lets people try an app without registering. The login pages of the
+clients with the attribute `demo_login=true` (`bp-monitor`, `portfolio-tracker`; set in `tools/generate_realms.py`) show
+"Want to try it out without creating an account? Log in as Demo", a one-click form that posts the account's credentials to the
+login. The password is public on purpose (it is in `login.ftl` and `generate_realms.py`: keep them in step), so the account has
+**no roles at all**, not even `default-roles-carle7`: it cannot open the Keycloak account console and change the shared password,
+and it has no access to the restricted apps. Anyone who knows the password gets only what the Demo user has.
+
+Realm import only happens when the realm does not exist, so on the live realm create the user and the client attributes with kcadm
+(then recreate the container for the template change, as for any theme change):
+
+```bash
+ssh carle7 'docker exec carle7-auth-keycloak-1 sh -c "
+  K=/opt/keycloak/bin/kcadm.sh
+  \$K config credentials --server http://localhost:8080 --realm master --user \"\$KC_BOOTSTRAP_ADMIN_USERNAME\" --password \"\$KC_BOOTSTRAP_ADMIN_PASSWORD\"
+  for c in bp-monitor portfolio-tracker; do ID=\$(\$K get clients -r carle7 -q clientId=\$c --fields id --format csv --noquotes); \$K update clients/\$ID -r carle7 -s attributes.demo_login=true; done
+  \$K create users -r carle7 -s username=demo@carle7.com -s email=demo@carle7.com -s firstName=Demo -s lastName=Account -s enabled=true -s emailVerified=true
+  U=\$(\$K get users -r carle7 -q email=demo@carle7.com --fields id --format csv --noquotes)
+  \$K set-password -r carle7 --userid \$U --new-password demo-try-it-out
+  \$K remove-roles -r carle7 --uid \$U --rolename default-roles-carle7"'
+```
+
+Brute-force protection is realm-wide, so someone repeatedly trying wrong passwords for `demo@carle7.com` can lock the Demo account
+for a short while (60 s, growing to 15 min). The one-click link uses the right password, so it only fails during such a lock.

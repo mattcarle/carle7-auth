@@ -74,6 +74,7 @@
       "webOrigins": [],
       "attributes": {
         "login_theme": "bp-monitor",
+        "demo_login": "true",
         "pkce.code.challenge.method": "S256",
         "post.logout.redirect.uris": "http://localhost:5175/bp-monitor/*##https://localhost:5175/bp-monitor/*##http://localhost:8082/bp-monitor/*##https://localhost:8082/bp-monitor/*##http://localhost:8082/*##https://localhost:8082/*"
       },
@@ -242,6 +243,7 @@
       "webOrigins": [],
       "attributes": {
         "login_theme": "portfolio-tracker",
+        "demo_login": "true",
         "pkce.code.challenge.method": "S256",
         "post.logout.redirect.uris": "http://localhost:5176/portfolio-tracker/*##https://localhost:5176/portfolio-tracker/*##http://localhost:8083/portfolio-tracker/*##https://localhost:8083/portfolio-tracker/*##http://localhost:8083/*##https://localhost:8083/*"
       },
@@ -327,6 +329,23 @@
         {
           "type": "password",
           "value": "dev-password-1",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "id": "691b3744-f82c-5301-acd6-eb2518d16d4c",
+      "username": "demo@carle7.com",
+      "email": "demo@carle7.com",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Demo",
+      "lastName": "Account",
+      "realmRoles": [],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo-try-it-out",
           "temporary": false
         }
       ]

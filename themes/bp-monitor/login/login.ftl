@@ -59,6 +59,18 @@
                 </div>
             </div>
         </#if>
+        <#-- "Try it without registering": a second form that posts the shared Demo account's (public) credentials to this
+             login's own action, so one click logs in. Only for clients with the demo_login attribute (see
+             tools/generate_realms.py, which also defines the account: keep the two in step). -->
+        <#if ((client.getAttribute("demo_login"))!"") == "true">
+            <div id="kc-demo-login">
+                <form action="${url.loginAction}" method="post">
+                    <input type="hidden" name="username" value="demo@carle7.com" />
+                    <input type="hidden" name="password" value="demo-try-it-out" />
+                    <span>${msg("demoPrompt")} <button type="submit" id="kc-demo-login-button" class="pf-v5-c-button pf-m-link pf-m-inline">${msg("demoLogin")}</button></span>
+                </form>
+            </div>
+        </#if>
     </#if>
 
 </@layout.registrationLayout>
