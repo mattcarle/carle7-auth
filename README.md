@@ -175,7 +175,7 @@ the current password instead.
 
 `demo@carle7.com` (first name Demo, last name Account) lets people try an app without registering. The login pages of the
 clients with the attribute `demo_login=true` (`bp-monitor`, `portfolio-tracker`; set in `tools/generate_realms.py`) show
-"Want to try it out without creating an account? Log in as Demo", a one-click form that posts the account's credentials to the
+"Want to try this out without creating an account? Log in as Demo", a one-click form that posts the account's credentials to the
 login. The password is public on purpose (it is in `login.ftl` and `generate_realms.py`: keep them in step), so the account has
 **no roles at all**, not even `default-roles-carle7`: it cannot open the Keycloak account console and change the shared password,
 and it has no access to the restricted apps. Anyone who knows the password gets only what the Demo user has.

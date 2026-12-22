@@ -163,7 +163,7 @@ a { color: var(--bp-accent); }
 #kc-webauthn-settings-form { margin: 0; }
 #registerWebAuthn { margin-right: 12px; }
 
-/* "Want to try it out without creating an account? Log in as Demo." under the login form. */
+/* "Want to try this out without creating an account? Log in as Demo." under the login form. */
 #kc-demo-login { text-align: center; color: var(--bp-muted); font-size: .95rem; margin-top: 12px; }
 #kc-demo-login form { margin: 0; }
 #kc-demo-login .pf-v5-c-button.pf-m-link.pf-m-inline { padding: 0; min-height: 0; margin: 0; font: inherit; font-weight: 600; vertical-align: baseline; }
