@@ -3,6 +3,16 @@
 // the login page saves it when the link is used; the reset page fills the field and removes it straight away.
 // It is never sent anywhere and never outlives the tab.
 function bpMonitorLoginPage() {
+  // A way back to the landing page, under the card on every sign-in page.
+  var box = document.querySelector('.pf-v5-c-login__container');
+  if (box) {
+    var home = document.createElement('a');
+    home.className = 'carle7-home';
+    home.href = 'https://carle7.com/';
+    home.textContent = '\u2190 Back to carle7.com';
+    box.appendChild(home);
+  }
+
   var KEY = 'bpmonitor.resetEmail';
   var login = document.getElementById('kc-form-login');
   if (login) {
